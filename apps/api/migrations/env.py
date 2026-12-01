@@ -13,7 +13,7 @@ from alembic import context
 from db.base import Base
 from dotenv import load_dotenv
 
-import_module("modules.audio_book.models.model")
+import_module("converter.model")
 
 # These tables are managed outside of Alembic.
 EXTERNAL_TABLES = {
