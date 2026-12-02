@@ -13,7 +13,7 @@ from alembic import context
 from db.base import Base
 from dotenv import load_dotenv
 
-import_module("converter.model")
+from converter.model import Book , Chapter  # noqa: F401
 
 # These tables are managed outside of Alembic.
 EXTERNAL_TABLES = {
