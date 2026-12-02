@@ -1,9 +1,8 @@
-import os
 from fastapi import HTTPException, Request, Depends
 import httpx
 
 from utils.schema.Ctx import Ctx
-
+from settings.settings import AppConfig
 
 async def get_user(request: Request) -> Ctx:
     headers = request.headers
@@ -14,7 +13,7 @@ async def get_user(request: Request) -> Ctx:
 
     async with httpx.AsyncClient() as client:
         response = await client.get(
-            f"{os.getenv('BETTER_AUTH_URL')}/api/auth/get-session",
+            f"{AppConfig.BETTER_AUTH_URL}/api/auth/get-session",
             headers={"cookie": cookie},
         )
 

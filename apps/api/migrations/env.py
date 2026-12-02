@@ -1,5 +1,4 @@
 import asyncio
-import os
 from importlib import import_module
 from logging.config import fileConfig
 from pathlib import Path
@@ -11,8 +10,7 @@ from sqlalchemy.ext.asyncio import async_engine_from_config
 
 from alembic import context
 from db.base import Base
-from dotenv import load_dotenv
-
+from settings.settings import AppConfig
 from converter.model import Book , Chapter  # noqa: F401
 
 # These tables are managed outside of Alembic.
@@ -28,13 +26,8 @@ EXTERNAL_TABLES = {
 # This is the Alembic Config object, which provides access to values in the ini.
 config = context.config
 
-load_dotenv(Path(__file__).resolve().parents[1] / ".env")
-database_url = os.getenv("DATABASE_URL")
-if not database_url:
-    raise RuntimeError("DATABASE_URL must be set in the environment or apps/api/.env")
-
 # Escape percent signs because Alembic's Config uses ConfigParser interpolation.
-config.set_main_option("sqlalchemy.url", database_url.replace("%", "%%"))
+config.set_main_option("sqlalchemy.url", AppConfig.DATABASE_URL.replace("%", "%%"))
 
 
 # Interpret the config file for Python logging.
