@@ -1,6 +1,10 @@
+"""Database models used by the audio book converter."""
+
 from datetime import datetime
-from sqlalchemy import TIMESTAMP, ForeignKey, Text, func, String, func
+
+from sqlalchemy import ForeignKey, String, TIMESTAMP, Text, func
 from sqlalchemy.orm import Mapped, Relationship, mapped_column
+
 from db.base import Base
 
 
@@ -16,19 +20,15 @@ class Book(Base):
     chapters: Mapped[list["Chapter"]] = Relationship(
         back_populates="book", cascade="all, delete-orphan"
     )
-
     is_published: Mapped[bool] = mapped_column(nullable=False, default=False)
-
     total_chapters: Mapped[int] = mapped_column(nullable=False, default=0)
     processed_chapters: Mapped[int] = mapped_column(nullable=False, default=0)
-
     processing_status: Mapped[str] = mapped_column(
         String(50), nullable=False, default="pending"
     )
     processing_error: Mapped[str] = mapped_column(
         String(255), nullable=True, default=None
     )
-
     created_at: Mapped[datetime] = mapped_column(
         TIMESTAMP, nullable=False, server_default=func.now(), init=False
     )
@@ -53,9 +53,7 @@ class Chapter(Base):
     )
     title: Mapped[str] = mapped_column(Text, nullable=False)
     content: Mapped[str] = mapped_column(Text, nullable=False)
-
     book: Mapped["Book"] = Relationship(back_populates="chapters")
-
     created_at: Mapped[datetime] = mapped_column(
         TIMESTAMP, nullable=False, server_default=func.now(), init=False
     )

@@ -1,4 +1,4 @@
-"""Request schemas and validation for audio book creation."""
+"""Request schemas and validation for audio book conversion."""
 
 from enum import Enum
 

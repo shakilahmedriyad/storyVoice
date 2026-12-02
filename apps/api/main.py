@@ -14,7 +14,7 @@ from db.database import Base, engine
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from api.router import api_router
+from router import api_router
 
 
 @asynccontextmanager
