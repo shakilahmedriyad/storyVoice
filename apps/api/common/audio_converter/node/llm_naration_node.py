@@ -43,7 +43,7 @@ async def get_voice_catalog(language: str) -> list[dict]:
     return catalog
 
 
-llm = ChatGoogleGenerativeAI(model="gemini-3.5-flash-lite")
+llm = ChatGoogleGenerativeAI(model="gemini-3.6-flash")
 
 structured_output = llm.with_structured_output(TTSSegmentModel)
 

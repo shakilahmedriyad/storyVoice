@@ -24,3 +24,9 @@ export type CreateAudioBookResponse = {
   code: number;
   data: CreatedAudioBook;
 };
+
+export type StartAudioBookResponse = {
+  message: string;
+  code: number;
+  data: { book_id: number };
+};

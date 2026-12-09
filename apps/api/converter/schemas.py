@@ -49,3 +49,8 @@ class CreateAudioBookSchema(BaseModel):
         if value.size is not None and value.size > MAX_FILE_SIZE:
             raise ValueError("Your PDF must be 10MB or smaller.")
         return value
+
+
+class StartAudioBookSchema(BaseModel):
+    book_id: int
+    selected_chapters: list[int] = Field(default_factory=list)

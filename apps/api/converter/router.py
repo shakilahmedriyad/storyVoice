@@ -10,7 +10,7 @@ from db.database import get_db
 from utils.get_user import get_user
 from utils.schema.Ctx import Ctx
 
-from .schemas import CreateAudioBookSchema
+from .schemas import CreateAudioBookSchema, StartAudioBookSchema
 from .service import ConverterService
 
 
@@ -78,12 +78,13 @@ class ConverterRouter:
 
     async def start_audio_book(
         self,
-        book_id: int,
-        selected_chapters: list[int] | None = None,
+        payload: StartAudioBookSchema,
         ctx: Ctx = Depends(get_user),
         db: AsyncSession = Depends(get_db),
     ):
-        book = await self.service.get_book_from_db(book_id, ctx.user, db)
+        book = await self.service.get_book_from_db(payload.book_id, ctx.user, db)
+        chapters = [{"title": c.title, "content": c.content} for c in book.chapters if c.id in payload.selected_chapters]
+        await self.service.create_audio_book(chapters, book.style, book.pacing, book.language)
         if not book:
             raise HTTPException(status_code=404, detail="Book not found.")
         return {

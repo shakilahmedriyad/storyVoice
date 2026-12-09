@@ -10,8 +10,6 @@ def add_items(existing: list[dict], new_item: dict) -> list[dict]:
 
 class ChapterConfig(TypedDict):
     title: str
-    start_page: int
-    end_page: int
     content: str
 
 
