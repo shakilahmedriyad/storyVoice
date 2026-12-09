@@ -1,9 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { Check, ListMusic } from "lucide-react";
+import { Check, ListMusic, LoaderCircle } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import useStartCreatingAudioBook from "@/feature/create-audio-book/hooks/use-start-creating-audio-book";
 import type { CreatedAudioBook } from "@/feature/create-audio-book/types";
 
 type ChapterSelectionProps = {
@@ -17,6 +18,9 @@ export default function ChapterSelection({ book }: ChapterSelectionProps) {
   const [confirmedChapterIds, setConfirmedChapterIds] = useState<
     number[] | null
   >(null);
+  const [isStarting, setIsStarting] = useState(false);
+  const [startError, setStartError] = useState<string | null>(null);
+  const { startCreatingAudioBook } = useStartCreatingAudioBook();
 
   const allSelected =
     book.chapters.length > 0 &&
@@ -33,6 +37,7 @@ export default function ChapterSelection({ book }: ChapterSelectionProps) {
 
     setSelectedChapterIds(nextSelection);
     setConfirmedChapterIds(null);
+    setStartError(null);
   }
 
   function toggleAllChapters() {
@@ -40,6 +45,38 @@ export default function ChapterSelection({ book }: ChapterSelectionProps) {
       allSelected ? [] : book.chapters.map((chapter) => chapter.id),
     );
     setConfirmedChapterIds(null);
+    setStartError(null);
+  }
+
+  async function handleConfirm() {
+    if (selectedChapterIds.length === 0) return;
+
+    setIsStarting(true);
+    setStartError(null);
+
+    try {
+      const response = await startCreatingAudioBook(
+        book.book_id,
+        selectedChapterIds,
+      );
+
+      if (response.code !== 200) {
+        throw new Error(
+          response.message || "Unable to start creating your audiobook.",
+        );
+      }
+
+      setConfirmedChapterIds(selectedChapterIds);
+    } catch (error) {
+      setConfirmedChapterIds(null);
+      setStartError(
+        error instanceof Error
+          ? error.message
+          : "Something went wrong while starting your audiobook.",
+      );
+    } finally {
+      setIsStarting(false);
+    }
   }
 
   return (
@@ -124,20 +161,27 @@ export default function ChapterSelection({ book }: ChapterSelectionProps) {
             aria-live="polite"
             className="min-h-5 text-sm text-muted-foreground"
           >
-            {isConfirmed ? (
+            {startError ? (
+              <span className="text-destructive" role="alert">
+                {startError}
+              </span>
+            ) : isConfirmed ? (
               <span className="flex items-center gap-2 text-primary">
                 <Check size={16} aria-hidden="true" />
-                Selection confirmed locally.
+                Audio book creation started.
               </span>
             ) : null}
           </p>
           <Button
             type="button"
             className="sm:ml-auto"
-            isDisabled={selectedChapterIds.length === 0}
-            onPress={() => setConfirmedChapterIds(selectedChapterIds)}
+            isDisabled={selectedChapterIds.length === 0 || isStarting}
+            onPress={handleConfirm}
           >
-            Confirm selection
+            {isStarting ? (
+              <LoaderCircle className="animate-spin" aria-hidden="true" />
+            ) : null}
+            {isStarting ? "Starting..." : "Confirm selection"}
           </Button>
         </div>
       </div>

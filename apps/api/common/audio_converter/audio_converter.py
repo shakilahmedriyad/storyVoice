@@ -22,7 +22,7 @@ from langgraph.types import RetryPolicy
 builder = StateGraph(AudioBookState)
 builder.add_node(start_node)
 builder.add_node(require_translation)
-builder.add_node(translation_node)
+builder.add_node(translation_node,retry_policy=RetryPolicy(initial_interval=60, max_attempts=3))
 builder.add_node(
     llm_naration_node, retry_policy=RetryPolicy(initial_interval=30, max_attempts=3)
 )

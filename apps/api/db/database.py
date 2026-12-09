@@ -1,12 +1,10 @@
-import os
 
 from sqlalchemy.ext.asyncio import create_async_engine, async_sessionmaker
 
-from db.base import Base as Base
+from db.base import Base
+from settings.settings import AppConfig
 
-DATABASE_URL = os.getenv("DATABASE_URL") or ""
-
-engine = create_async_engine(DATABASE_URL, echo=True)
+engine = create_async_engine(AppConfig.DATABASE_URL)
 SessionLocal = async_sessionmaker(engine, expire_on_commit=False)
 
 

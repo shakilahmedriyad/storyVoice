@@ -21,7 +21,7 @@ Return ONLY the translated chapter. No notes, explanations, summaries, or commen
 """
 
 
-llm = ChatGoogleGenerativeAI(model="gemini-3.5-flash-lite")
+llm = ChatGoogleGenerativeAI(model="gemini-3.6-flash")
 
 
 async def translation_node(state: AudioBookState):
