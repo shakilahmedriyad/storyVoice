@@ -36,3 +36,24 @@ yarn-error.log*
 # Misc
 .DS_Store
 *.pem
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Local app data (media, uploads, database files)
+data/
+models/
+backups/
+
+# Media outputs
+*.mp3
+*.wav
+*.mp4
+*.srt
+
+# Uploads / scratch output
+first_page.png
